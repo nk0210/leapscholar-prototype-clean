@@ -1,0 +1,593 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.proto{font-family:var(--font-sans);width:100%;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.screen{display:none;width:100%;min-height:600px;flex-direction:column}
+.screen.active{display:flex}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px;background:#0D0A2C;flex-shrink:0}
+.nav-logo{font-size:17px;font-weight:500;color:#fff;letter-spacing:-.3px}
+.nav-logo span{color:#9B8AF8}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;cursor:pointer}
+.nav-links a:hover{color:#fff}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn-ghost-sm{padding:7px 16px;border-radius:999px;border:0.5px solid rgba(255,255,255,0.3);color:#fff;background:transparent;font-size:13px;cursor:pointer}
+.btn-ghost-sm:hover{background:rgba(255,255,255,0.08)}
+.btn-cta-sm{padding:7px 18px;border-radius:999px;background:#FF7043;color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer}
+.btn-cta-sm:hover{background:#f05a30}
+.hero{background:#0D0A2C;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 32px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(108,92,231,0.18);border:0.5px solid rgba(155,138,248,0.4);border-radius:999px;padding:6px 14px;font-size:12px;color:#9B8AF8;margin-bottom:20px;font-weight:500}
+.hero h1{font-size:42px;font-weight:500;color:#fff;line-height:1.15;max-width:560px;margin-bottom:16px}
+.hero h1 span{color:#9B8AF8}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.6);max-width:460px;line-height:1.65;margin-bottom:32px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.btn-cta-lg{padding:14px 28px;border-radius:999px;background:#FF7043;color:#fff;border:none;font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px}
+.btn-cta-lg:hover{background:#f05a30}
+.btn-ghost-lg{padding:14px 28px;border-radius:999px;background:transparent;color:#9B8AF8;border:0.5px solid #9B8AF8;font-size:15px;cursor:pointer}
+.btn-ghost-lg:hover{background:rgba(155,138,248,0.1)}
+.trust-strip{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.45)}
+.how{background:#F7F6FF;padding:40px 32px}
+.section-label{text-align:center;font-size:12px;font-weight:500;color:#6C5CE7;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.section-title{text-align:center;font-size:24px;font-weight:500;color:var(--color-text-primary);margin-bottom:28px}
+.how-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.how-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:20px 16px}
+.how-icon{width:40px;height:40px;border-radius:10px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px;color:#6C5CE7}
+.how-card h3{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.how-card p{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.cta-banner{background:#1A1545;padding:32px;text-align:center}
+.cta-banner h2{font-size:20px;font-weight:500;color:#fff;margin-bottom:8px}
+.cta-banner p{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:20px}
+.agent-wrap{display:flex;flex:1;overflow:hidden}
+.agent-sidebar{width:240px;background:#0A0820;padding:24px 20px;display:flex;flex-direction:column;gap:20px;flex-shrink:0;border-right:0.5px solid rgba(255,255,255,0.08)}
+.agent-logo{font-size:15px;font-weight:500;color:#fff}
+.agent-logo span{color:#9B8AF8}
+.progress-label{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.progress-bar-wrap{background:rgba(255,255,255,0.08);border-radius:999px;height:4px;margin-bottom:12px}
+.progress-bar-fill{height:4px;border-radius:999px;background:#6C5CE7;width:40%}
+.step-list{display:flex;flex-direction:column;gap:6px}
+.step-item{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 8px;border-radius:var(--border-radius-md)}
+.step-item.done{color:#9B8AF8}
+.step-item.active{color:#fff;background:rgba(108,92,231,0.15)}
+.step-item.upcoming{color:rgba(255,255,255,0.3)}
+.step-dot{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.step-dot.done{background:#6C5CE7;color:#fff}
+.step-dot.active{background:#6C5CE7;color:#fff}
+.step-dot.upcoming{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.3)}
+.sidebar-tip{background:rgba(108,92,231,0.1);border:0.5px solid rgba(108,92,231,0.25);border-radius:var(--border-radius-md);padding:12px;font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6;margin-top:auto}
+.chat-area{flex:1;background:#0D0A2C;display:flex;flex-direction:column}
+.chat-topbar{height:52px;background:#0A0820;border-bottom:0.5px solid rgba(255,255,255,0.08);display:flex;align-items:center;padding:0 20px;gap:10px;flex-shrink:0}
+.ai-avatar{width:30px;height:30px;border-radius:50%;background:#6C5CE7;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:500;flex-shrink:0}
+.chat-status-name{font-size:13px;font-weight:500;color:#fff}
+.chat-status-sub{display:flex;align-items:center;gap:4px;font-size:11px;color:rgba(255,255,255,0.4)}
+.online-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0}
+.chat-msgs{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.msg-row{display:flex;gap:8px;align-items:flex-end}
+.msg-row.user{flex-direction:row-reverse}
+.msg-bubble{max-width:72%;padding:10px 14px;font-size:13px;line-height:1.6}
+.msg-bubble.ai{background:#1A1545;color:rgba(255,255,255,0.9);border-radius:16px 16px 16px 4px}
+.msg-bubble.user{background:#6C5CE7;color:#fff;border-radius:16px 16px 4px 16px}
+.chips-row{display:flex;flex-wrap:wrap;gap:7px;padding-left:38px}
+.chip{padding:7px 14px;border-radius:999px;font-size:12px;cursor:pointer;border:0.5px solid;transition:all .15s}
+.chip.purple{background:rgba(108,92,231,0.12);border-color:rgba(108,92,231,0.4);color:#9B8AF8}
+.chip.purple:hover,.chip.purple.selected{background:#6C5CE7;border-color:#6C5CE7;color:#fff}
+.chip.blue{background:rgba(74,144,217,0.1);border-color:rgba(74,144,217,0.3);color:#7bb8e8}
+.chip.blue:hover,.chip.blue.selected{background:#4A90D9;border-color:#4A90D9;color:#fff}
+.chip.muted{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.4)}
+.chip.muted:hover{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7)}
+.chat-input-row{padding:14px 20px;background:#0A0820;border-top:0.5px solid rgba(255,255,255,0.08);display:flex;gap:10px;flex-shrink:0}
+.chat-input{flex:1;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.12);border-radius:999px;padding:10px 18px;font-size:13px;color:#fff;outline:none}
+.chat-input::placeholder{color:rgba(255,255,255,0.3)}
+.send-btn{width:38px;height:38px;border-radius:50%;background:#6C5CE7;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;font-size:15px}
+.send-btn:hover{background:#5849d1}
+.show-matches-btn{margin:0 20px 14px;padding:12px;border-radius:999px;background:#FF7043;color:#fff;border:none;font-size:14px;font-weight:500;cursor:pointer;text-align:center}
+.show-matches-btn:hover{background:#f05a30}
+.results-header{background:#0D0A2C;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;flex-shrink:0}
+.results-header-left h2{font-size:20px;font-weight:500;color:#fff;margin-bottom:4px}
+.results-header-left p{font-size:12px;color:rgba(255,255,255,0.5)}
+.results-header-right{display:flex;gap:10px;flex-wrap:wrap}
+.btn-improve{padding:9px 18px;border-radius:999px;background:transparent;border:0.5px solid rgba(155,138,248,0.5);color:#9B8AF8;font-size:13px;cursor:pointer}
+.btn-improve:hover{background:rgba(108,92,231,0.15)}
+.btn-counsel{padding:9px 18px;border-radius:999px;background:#FF7043;color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer}
+.btn-counsel:hover{background:#f05a30}
+.results-body{background:#F7F6FF;flex:1;padding:24px 32px;overflow-y:auto}
+.results-section{margin-bottom:28px}
+.section-divider{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.section-tag{padding:4px 12px;border-radius:999px;font-size:11px;font-weight:500}
+.tag-ambitious{background:#FCEBEB;color:#A32D2D;border:0.5px solid #F09595}
+.tag-target{background:#EAF3DE;color:#27500A;border:0.5px solid #97C459}
+.tag-safe{background:#E6F1FB;color:#0C447C;border:0.5px solid #85B7EB}
+.section-divider p{font-size:12px;color:var(--color-text-secondary)}
+.uni-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.uni-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:18px;display:flex;flex-direction:column;gap:10px}
+.uni-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.uni-name{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.uni-loc{font-size:11px;color:var(--color-text-secondary);margin-top:2px;display:flex;align-items:center;gap:4px}
+.match-badge{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:500;white-space:nowrap;flex-shrink:0}
+.match-green{background:#EAF3DE;color:#27500A}
+.match-amber{background:#FAEEDA;color:#633806}
+.uni-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.meta-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:7px 9px}
+.meta-label{font-size:10px;color:var(--color-text-secondary);margin-bottom:2px}
+.meta-val{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.why-box{background:#EEEDFE;border-radius:var(--border-radius-md);padding:9px 11px}
+.why-label{font-size:10px;font-weight:500;color:#534AB7;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.why-text{font-size:11px;color:#3C3489;line-height:1.55}
+.card-actions{display:flex;gap:8px;margin-top:2px}
+.btn-apply{flex:1;padding:8px;border-radius:999px;background:#FF7043;color:#fff;border:none;font-size:12px;font-weight:500;cursor:pointer;text-align:center}
+.btn-apply:hover{background:#f05a30}
+.btn-save{padding:8px 14px;border-radius:999px;background:transparent;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);font-size:12px;cursor:pointer}
+.btn-save:hover{background:var(--color-background-secondary)}
+.counsel-footer{background:#1A1545;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;flex-shrink:0}
+.counsel-footer p{font-size:14px;color:rgba(255,255,255,0.7)}
+.counsel-footer span{font-weight:500;color:#fff}
+.modal-overlay{background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:40px 32px;min-height:300px}
+.modal-box{background:var(--color-background-primary);border-radius:var(--border-radius-lg);padding:28px 24px;max-width:380px;width:100%;text-align:center;border:0.5px solid var(--color-border-tertiary)}
+.modal-icon{width:48px;height:48px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:20px;color:#27500A}
+.modal-box h3{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.modal-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:20px}
+.modal-btns{display:flex;flex-direction:column;gap:8px}
+.back-nav{background:#0A0820;border-bottom:0.5px solid rgba(255,255,255,0.08);padding:8px 20px;display:flex;align-items:center;gap:6px;cursor:pointer;flex-shrink:0}
+.back-nav span{font-size:12px;color:rgba(255,255,255,0.4)}
+.back-nav span:hover{color:rgba(255,255,255,0.7)}
+.slot-item{padding:8px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:12px;cursor:pointer;color:var(--color-text-primary)}
+.ux-screen{background:#0D0A2C;flex:1;display:flex;flex-direction:column}
+.ux-topbar{height:52px;background:#0A0820;border-bottom:0.5px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;padding:0 32px;flex-shrink:0}
+.ux-topbar-logo{font-size:15px;font-weight:500;color:#fff}.ux-topbar-logo span{color:#9B8AF8}
+.ux-frame-tag{font-size:11px;color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.06);padding:3px 12px;border-radius:999px;border:0.5px solid rgba(255,255,255,0.1)}
+.ux-body{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 32px}
+.ux-card{background:#fff;border-radius:20px;padding:36px 40px;max-width:640px;width:100%;position:relative;overflow:hidden}
+.ux-card-bar{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#6C5CE7,#9B8AF8,#FF7043)}
+.ux-badge{display:inline-flex;align-items:center;gap:6px;background:#EEEDFE;border:0.5px solid #AFA9EC;border-radius:999px;padding:5px 14px;font-size:11px;color:#534AB7;font-weight:500;margin-bottom:16px}
+.ux-title{font-size:22px;font-weight:500;color:#0D0A2C;margin-bottom:4px}
+.ux-sub{font-size:12px;color:#9B8AF8;margin-bottom:20px}
+.ux-divider{height:0.5px;background:#E8E5FF;margin-bottom:20px}
+.ux-blocks{display:flex;flex-direction:column;gap:16px}
+.ux-block{display:flex;gap:14px;align-items:flex-start}
+.ux-block-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ux-block-title{font-size:12px;font-weight:500;color:#0D0A2C;margin-bottom:4px}
+.ux-block-text{font-size:11px;color:#4b5563;line-height:1.65}
+.ux-footer-row{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:0.5px solid #E8E5FF}
+.ux-word-badge{font-size:10px;color:#9ca3af;background:#F7F6FF;padding:3px 10px;border-radius:999px}
+.ux-author{font-size:10px;color:#6b7280}.ux-author span{color:#6C5CE7;font-weight:500}
+.ux-nav-footer{background:#0A0820;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;border-top:0.5px solid rgba(255,255,255,0.08);flex-shrink:0}
+.ux-nav-footer span{font-size:11px;color:rgba(255,255,255,0.25)}
+</style>
+
+<div class="proto">
+  <div class="screen active" id="s1">
+    <div class="nav">
+      <div class="nav-logo">Leap<span>Scholar</span></div>
+      <div class="nav-links">
+        <a>How it works</a>
+        <a>Universities</a>
+        <a>Success stories</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn-ghost-sm">Log in</button>
+        <button class="btn-cta-sm" onclick="goTo('s2')">Start free</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="hero-badge"><i class="ti ti-cpu" aria-hidden="true" style="font-size:13px"></i> AI-powered profile evaluation — free for students</div>
+      <h1>Find your perfect university match <span>with AI</span></h1>
+      <p class="hero-sub">Tell our AI agent about your goals, GPA, and preferences. Get a personalized shortlist of universities abroad — Ambitious, Target, and Safe picks — in under 5 minutes.</p>
+      <div class="hero-btns">
+        <button class="btn-cta-lg" onclick="goTo('s2')"><i class="ti ti-sparkles" aria-hidden="true" style="font-size:16px"></i> Start free profile evaluation</button>
+        <button class="btn-ghost-lg">See how it works</button>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item"><i class="ti ti-shield-check" aria-hidden="true" style="font-size:13px"></i> Secure evaluation</div>
+        <div class="trust-item"><i class="ti ti-users" aria-hidden="true" style="font-size:13px"></i> 200+ universities in database</div>
+        <div class="trust-item"><i class="ti ti-certificate" aria-hidden="true" style="font-size:13px"></i> Expert-backed guidance</div>
+        <div class="trust-item"><i class="ti ti-clock" aria-hidden="true" style="font-size:13px"></i> Results in 5 minutes</div>
+      </div>
+    </div>
+    <div class="how">
+      <div class="section-label">How it works</div>
+      <div class="section-title">From profile to shortlist in 3 steps</div>
+      <div class="how-cards">
+        <div class="how-card">
+          <div class="how-icon"><i class="ti ti-user-check" aria-hidden="true"></i></div>
+          <h3>Share your profile</h3>
+          <p>Tell the AI about your academics, budget, preferred country, and course goals. The conversation takes about 3 minutes.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-icon"><i class="ti ti-cpu" aria-hidden="true"></i></div>
+          <h3>AI evaluates your fit</h3>
+          <p>Our agent cross-references 200+ universities and real admission criteria to identify your strongest matches — with a scored explanation.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-icon"><i class="ti ti-list-check" aria-hidden="true"></i></div>
+          <h3>Get your shortlist</h3>
+          <p>Receive Ambitious, Target, and Safe picks — each with a match score, fees, deadlines, and why it's right for you.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-icon"><i class="ti ti-headset" aria-hidden="true"></i></div>
+          <h3>Book a counselor</h3>
+          <p>Once you have your shortlist, book a free call with a study-abroad counselor to plan your application strategy.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cta-banner">
+      <h2>Ready to find your university? It's completely free.</h2>
+      <p>Personalized shortlist — no sign-up required to start</p>
+      <button class="btn-cta-lg" style="margin:0 auto;display:inline-flex" onclick="goTo('s2')"><i class="ti ti-sparkles" aria-hidden="true" style="font-size:16px"></i> Start free profile evaluation</button>
+    </div>
+  </div>
+
+  <div class="screen" id="s2" style="min-height:580px">
+    <div class="back-nav" onclick="goTo('s1')">
+      <i class="ti ti-arrow-left" aria-hidden="true" style="font-size:13px;color:rgba(255,255,255,0.4)"></i>
+      <span>Back to home</span>
+    </div>
+    <div class="agent-wrap" style="flex:1">
+      <div class="agent-sidebar">
+        <div class="agent-logo">Leap<span>Scholar</span></div>
+        <div>
+          <div class="progress-label">Your progress</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar"></div></div>
+          <div class="step-list">
+            <div class="step-item done" id="step1"><div class="step-dot done"><i class="ti ti-check" style="font-size:9px"></i></div> Academic background</div>
+            <div class="step-item active" id="step2"><div class="step-dot active">2</div> Study preferences</div>
+            <div class="step-item upcoming" id="step3"><div class="step-dot upcoming">3</div> Budget &amp; country</div>
+            <div class="step-item upcoming" id="step4"><div class="step-dot upcoming">4</div> Career goals</div>
+            <div class="step-item upcoming" id="step5"><div class="step-dot upcoming">5</div> Get matches</div>
+          </div>
+        </div>
+        <div class="sidebar-tip"><i class="ti ti-info-circle" aria-hidden="true" style="font-size:13px;margin-right:4px"></i>Not sure? Say "Help me decide" at any step and Leap will guide you.</div>
+      </div>
+      <div class="chat-area">
+        <div class="chat-topbar">
+          <div class="ai-avatar">L</div>
+          <div>
+            <div class="chat-status-name">Leap — AI Counselor</div>
+            <div class="chat-status-sub"><div class="online-dot"></div> Online · personalised evaluation</div>
+          </div>
+        </div>
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="msg-row">
+            <div class="ai-avatar" style="width:26px;height:26px;font-size:10px;flex-shrink:0">L</div>
+            <div class="msg-bubble ai">Hey! I'm Leap, your AI study-abroad counselor. I'll help you find the best-fit universities based on your unique profile. Ready to get started?</div>
+          </div>
+          <div class="msg-row user">
+            <div class="msg-bubble user">Yes, let's do it!</div>
+          </div>
+          <div class="msg-row">
+            <div class="ai-avatar" style="width:26px;height:26px;font-size:10px;flex-shrink:0">L</div>
+            <div class="msg-bubble ai">Great! What's your current GPA or percentage, and which degree level are you targeting?</div>
+          </div>
+          <div class="chips-row">
+            <div class="chip purple" onclick="selectChipInit(this)">Above 8.5 / 90%+</div>
+            <div class="chip purple" onclick="selectChipInit(this)">7.5 – 8.5 / 75–89%</div>
+            <div class="chip purple" onclick="selectChipInit(this)">Below 7.5 / 75%</div>
+            <div class="chip muted" onclick="selectChipInit(this)">Not sure / Help me decide</div>
+          </div>
+        </div>
+        <div id="show-matches-wrap" style="display:none">
+          <button class="show-matches-btn" onclick="goTo('s3')"><i class="ti ti-sparkles" aria-hidden="true" style="font-size:14px;margin-right:6px"></i> Show my matches</button>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" placeholder="Type your answer, or pick an option above..." id="chat-input" onkeydown="handleInput(event)">
+          <button class="send-btn" onclick="sendMsg()" aria-label="Send"><i class="ti ti-arrow-up" style="font-size:14px"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="s3">
+    <div class="back-nav" onclick="goTo('s2')">
+      <i class="ti ti-arrow-left" aria-hidden="true" style="font-size:13px;color:rgba(255,255,255,0.4)"></i>
+      <span>Back to evaluation</span>
+    </div>
+    <div class="results-header">
+      <div class="results-header-left">
+        <h2>Your personalized university shortlist</h2>
+        <p>Based on: GPA 8.2 · MS Computer Science · Budget ~$40K/yr · USA, UK, Canada · Fall 2026</p>
+      </div>
+      <div class="results-header-right">
+        <button class="btn-improve" onclick="goTo('s2')"><i class="ti ti-adjustments-alt" aria-hidden="true" style="font-size:13px;margin-right:5px"></i> Improve my matches</button>
+        <button class="btn-counsel" onclick="showModal()"><i class="ti ti-phone" aria-hidden="true" style="font-size:13px;margin-right:5px"></i> Book free counseling call</button>
+      </div>
+    </div>
+    <div class="results-body">
+      <div class="results-section">
+        <div class="section-divider">
+          <div class="section-tag tag-ambitious">Ambitious picks</div>
+          <p>Stretch universities — lower acceptance, high reward.</p>
+        </div>
+        <div class="uni-grid">
+          <div class="uni-card">
+            <div class="uni-card-top">
+              <div><div class="uni-name">Massachusetts Institute of Technology</div><div class="uni-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> Cambridge, USA · MS CS</div></div>
+              <div class="match-badge match-amber">72% Match</div>
+            </div>
+            <div class="uni-meta">
+              <div class="meta-item"><div class="meta-label">Tuition / yr</div><div class="meta-val">$58,000</div></div>
+              <div class="meta-item"><div class="meta-label">Acceptance</div><div class="meta-val">~4%</div></div>
+              <div class="meta-item"><div class="meta-label">Deadline</div><div class="meta-val">Jan 2027</div></div>
+              <div class="meta-item"><div class="meta-label">Intake</div><div class="meta-val">Fall 2026</div></div>
+            </div>
+            <div class="why-box">
+              <div class="why-label"><i class="ti ti-bulb" style="font-size:11px" aria-hidden="true"></i> Why this match?</div>
+              <div class="why-text">Your GPA qualifies for consideration. Typical admits have research experience — a strong SOP and recommendations are essential.</div>
+            </div>
+            <div class="card-actions"><button class="btn-apply">Apply now</button><button class="btn-save"><i class="ti ti-bookmark" style="font-size:12px" aria-hidden="true"></i> Save</button></div>
+          </div>
+          <div class="uni-card">
+            <div class="uni-card-top">
+              <div><div class="uni-name">Carnegie Mellon University</div><div class="uni-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> Pittsburgh, USA · MS CS</div></div>
+              <div class="match-badge match-amber">75% Match</div>
+            </div>
+            <div class="uni-meta">
+              <div class="meta-item"><div class="meta-label">Tuition / yr</div><div class="meta-val">$55,000</div></div>
+              <div class="meta-item"><div class="meta-label">Acceptance</div><div class="meta-val">~7%</div></div>
+              <div class="meta-item"><div class="meta-label">Deadline</div><div class="meta-val">Feb 2027</div></div>
+              <div class="meta-item"><div class="meta-label">Intake</div><div class="meta-val">Fall 2026</div></div>
+            </div>
+            <div class="why-box">
+              <div class="why-label"><i class="ti ti-bulb" style="font-size:11px" aria-hidden="true"></i> Why this match?</div>
+              <div class="why-text">Competitive but realistic — your GPA is within the accepted range. Internship experience strengthens your application here.</div>
+            </div>
+            <div class="card-actions"><button class="btn-apply">Apply now</button><button class="btn-save"><i class="ti ti-bookmark" style="font-size:12px" aria-hidden="true"></i> Save</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="results-section">
+        <div class="section-divider">
+          <div class="section-tag tag-target">Target universities</div>
+          <p>Strong fit — high probability of admission with a good application.</p>
+        </div>
+        <div class="uni-grid">
+          <div class="uni-card" style="border:1.5px solid #97C459">
+            <div class="uni-card-top">
+              <div><div class="uni-name">University of Waterloo</div><div class="uni-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> Ontario, Canada · MEng CS</div></div>
+              <div class="match-badge match-green">88% Match</div>
+            </div>
+            <div class="uni-meta">
+              <div class="meta-item"><div class="meta-label">Tuition / yr</div><div class="meta-val">$28,000</div></div>
+              <div class="meta-item"><div class="meta-label">Acceptance</div><div class="meta-val">~38%</div></div>
+              <div class="meta-item"><div class="meta-label">Deadline</div><div class="meta-val">Mar 2027</div></div>
+              <div class="meta-item"><div class="meta-label">Intake</div><div class="meta-val">Fall 2026</div></div>
+            </div>
+            <div class="why-box">
+              <div class="why-label"><i class="ti ti-bulb" style="font-size:11px" aria-hidden="true"></i> Why this match?</div>
+              <div class="why-text">Your GPA and CS background align strongly with Waterloo's intake. Active co-op program matches your career goals. Top-ranked in Canada.</div>
+            </div>
+            <div class="card-actions"><button class="btn-apply">Apply now</button><button class="btn-save"><i class="ti ti-bookmark" style="font-size:12px" aria-hidden="true"></i> Save</button></div>
+          </div>
+          <div class="uni-card">
+            <div class="uni-card-top">
+              <div><div class="uni-name">University of Edinburgh</div><div class="uni-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> Edinburgh, UK · MSc AI</div></div>
+              <div class="match-badge match-green">84% Match</div>
+            </div>
+            <div class="uni-meta">
+              <div class="meta-item"><div class="meta-label">Tuition / yr</div><div class="meta-val">£26,000</div></div>
+              <div class="meta-item"><div class="meta-label">Acceptance</div><div class="meta-val">~28%</div></div>
+              <div class="meta-item"><div class="meta-label">Deadline</div><div class="meta-val">Mar 2027</div></div>
+              <div class="meta-item"><div class="meta-label">Intake</div><div class="meta-val">Sep 2026</div></div>
+            </div>
+            <div class="why-box">
+              <div class="why-label"><i class="ti ti-bulb" style="font-size:11px" aria-hidden="true"></i> Why this match?</div>
+              <div class="why-text">Highly rated AI program. Your GPA and technical background meet their typical requirements well. Good value for a Russell Group university.</div>
+            </div>
+            <div class="card-actions"><button class="btn-apply">Apply now</button><button class="btn-save"><i class="ti ti-bookmark" style="font-size:12px" aria-hidden="true"></i> Save</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="results-section">
+        <div class="section-divider">
+          <div class="section-tag tag-safe">Safe picks</div>
+          <p>High confidence of admission — secure an offer while pursuing stretch schools.</p>
+        </div>
+        <div class="uni-grid">
+          <div class="uni-card">
+            <div class="uni-card-top">
+              <div><div class="uni-name">University of Ottawa</div><div class="uni-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> Ottawa, Canada · MSc CS</div></div>
+              <div class="match-badge match-green">94% Match</div>
+            </div>
+            <div class="uni-meta">
+              <div class="meta-item"><div class="meta-label">Tuition / yr</div><div class="meta-val">$21,000</div></div>
+              <div class="meta-item"><div class="meta-label">Acceptance</div><div class="meta-val">~65%</div></div>
+              <div class="meta-item"><div class="meta-label">Deadline</div><div class="meta-val">Feb 2027</div></div>
+              <div class="meta-item"><div class="meta-label">Intake</div><div class="meta-val">Fall 2026</div></div>
+            </div>
+            <div class="why-box">
+              <div class="why-label"><i class="ti ti-bulb" style="font-size:11px" aria-hidden="true"></i> Why this match?</div>
+              <div class="why-text">Your profile exceeds typical requirements. Strong GPA makes this a confident recommendation. Bilingual city, strong tech industry presence nearby.</div>
+            </div>
+            <div class="card-actions"><button class="btn-apply">Apply now</button><button class="btn-save"><i class="ti ti-bookmark" style="font-size:12px" aria-hidden="true"></i> Save</button></div>
+          </div>
+          <div class="uni-card">
+            <div class="uni-card-top">
+              <div><div class="uni-name">University of Dundee</div><div class="uni-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> Dundee, UK · MSc CS</div></div>
+              <div class="match-badge match-green">91% Match</div>
+            </div>
+            <div class="uni-meta">
+              <div class="meta-item"><div class="meta-label">Tuition / yr</div><div class="meta-val">£18,500</div></div>
+              <div class="meta-item"><div class="meta-label">Acceptance</div><div class="meta-val">~72%</div></div>
+              <div class="meta-item"><div class="meta-label">Deadline</div><div class="meta-val">Mar 2027</div></div>
+              <div class="meta-item"><div class="meta-label">Intake</div><div class="meta-val">Sep 2026</div></div>
+            </div>
+            <div class="why-box">
+              <div class="why-label"><i class="ti ti-bulb" style="font-size:11px" aria-hidden="true"></i> Why this match?</div>
+              <div class="why-text">Your academic record is comfortably above their typical entry profile. Affordable tuition with good industry links and a student-friendly campus.</div>
+            </div>
+            <div class="card-actions"><button class="btn-apply">Apply now</button><button class="btn-save"><i class="ti ti-bookmark" style="font-size:12px" aria-hidden="true"></i> Save</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="counsel-footer">
+      <p><span>Want expert help applying to your shortlist?</span> A counselor will review your profile and build an action plan.</p>
+      <button class="btn-counsel" onclick="showModal()"><i class="ti ti-phone" aria-hidden="true" style="font-size:13px;margin-right:5px"></i> Book free counseling call</button>
+      <button class="btn-improve" onclick="goTo('s5')" style="margin-left:8px"><i class="ti ti-file-text" aria-hidden="true" style="font-size:13px;margin-right:5px"></i> View UX Rationale</button>
+    </div>
+  </div>
+
+  <div class="screen" id="s4">
+    <div class="results-header" style="cursor:default">
+      <div class="results-header-left"><h2 style="font-size:15px">Your personalized university shortlist</h2></div>
+    </div>
+    <div class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-icon"><i class="ti ti-calendar-check" aria-hidden="true"></i></div>
+        <h3>Book your free counseling call</h3>
+        <p>One of our expert study-abroad counselors will review your shortlist, help you prioritize applications, and build a step-by-step plan — at no cost.</p>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:16px;text-align:left">
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px">Select a time slot</div>
+          <div style="display:flex;flex-direction:column;gap:6px" id="slots">
+            <div class="slot-item" onclick="pickSlot(this)">Wed 4 Jun · 10:00 AM IST</div>
+            <div class="slot-item" onclick="pickSlot(this)">Thu 5 Jun · 2:00 PM IST</div>
+            <div class="slot-item" onclick="pickSlot(this)">Fri 6 Jun · 11:00 AM IST</div>
+          </div>
+        </div>
+        <div class="modal-btns">
+          <button class="btn-apply" style="border-radius:999px;padding:11px" onclick="confirmBook()">Confirm booking</button>
+          <button class="btn-save" style="border-radius:999px;padding:11px;border:0.5px solid var(--color-border-secondary)" onclick="goTo('s3')">Back to results</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" id="s5">
+    <div class="back-nav" onclick="goTo('s3')">
+      <i class="ti ti-arrow-left" aria-hidden="true" style="font-size:13px;color:rgba(255,255,255,0.4)"></i>
+      <span>Back to results</span>
+    </div>
+    <div class="ux-screen">
+      <div class="ux-topbar">
+        <div class="ux-topbar-logo">Leap<span>Scholar</span></div>
+        <div class="ux-frame-tag">Frame 4 — UX Rationale</div>
+      </div>
+      <div class="ux-body">
+        <div class="ux-card">
+          <div class="ux-card-bar"></div>
+          <div class="ux-badge"><i class="ti ti-bulb" style="font-size:12px" aria-hidden="true"></i> Design thinking note</div>
+          <div class="ux-title">UX Rationale</div>
+          <div class="ux-sub">LeapScholar · AI Profile Evaluation Agent · End-to-end UX</div>
+          <div class="ux-divider"></div>
+          <div class="ux-blocks">
+            <div class="ux-block">
+              <div class="ux-block-icon" style="background:#EEEDFE"><i class="ti ti-layout-navbar" style="font-size:16px;color:#6C5CE7" aria-hidden="true"></i></div>
+              <div>
+                <div class="ux-block-title">Landing page — clarity and trust first</div>
+                <div class="ux-block-text">I designed this experience for students who are early in their study-abroad journey and may feel overwhelmed by long forms, confusing eligibility rules, and too many university options. The landing page focuses on clarity and trust by explaining what the AI agent does, showing simple trust signals, and giving a clear call-to-action.</div>
+              </div>
+            </div>
+            <div class="ux-block">
+              <div class="ux-block-icon" style="background:#E6F1FB"><i class="ti ti-message-chatbot" style="font-size:16px;color:#185FA5" aria-hidden="true"></i></div>
+              <div>
+                <div class="ux-block-title">AI profile agent — friendly, low-effort interaction</div>
+                <div class="ux-block-text">For the AI profile agent, I used a hybrid chat and chip-based interaction. This keeps the experience friendly like a counselor while reducing typing effort and decision fatigue. Options like "Not sure" and "Help me decide" support students who are still exploring their goals.</div>
+              </div>
+            </div>
+            <div class="ux-block">
+              <div class="ux-block-icon" style="background:#EAF3DE"><i class="ti ti-layout-cards" style="font-size:16px;color:#3B6D11" aria-hidden="true"></i></div>
+              <div>
+                <div class="ux-block-title">Results screen — transparent and actionable</div>
+                <div class="ux-block-text">The results screen organizes recommendations into Ambitious, Target, and Safe categories to make decision-making easier. Each university card includes match score, fees, deadline, acceptance chance, and a "Why this match?" explanation so the AI feels transparent and useful. The final counseling CTA turns the shortlist into a clear next step.</div>
+              </div>
+            </div>
+          </div>
+          <div class="ux-footer-row">
+            <div class="ux-word-badge">~160 words</div>
+            <div class="ux-author">Designed for <span>LeapScholar UX Assignment</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ux-nav-footer">
+      <button class="btn-improve" onclick="goTo('s3')"><i class="ti ti-arrow-left" aria-hidden="true" style="font-size:12px;margin-right:4px"></i> Back to results</button>
+      <span>End of prototype flow</span>
+    </div>
+  </div>
+
+</div>
+<script>
+var chatStep=0;
+var convoFlow=[
+  {q:"What degree level are you targeting?",chips:[{t:"Bachelor's",c:"purple"},{t:"Master's",c:"purple"},{t:"PhD",c:"purple"},{t:"Not sure / Help me decide",c:"muted"}]},
+  {q:"Which countries interest you most?",chips:[{t:"USA",c:"blue"},{t:"UK",c:"blue"},{t:"Canada",c:"blue"},{t:"Australia",c:"blue"},{t:"Germany",c:"blue"},{t:"Open to suggestions",c:"muted"}]},
+  {q:"What is your approximate annual budget (tuition + living)?",chips:[{t:"Under $20K",c:"purple"},{t:"$20K–$40K",c:"purple"},{t:"$40K–$60K",c:"purple"},{t:"Above $60K",c:"purple"},{t:"Help me understand costs",c:"muted"}]},
+  {q:"Last one! What is your main career goal after graduation?",chips:[{t:"Software / Tech",c:"purple"},{t:"Data science / AI",c:"purple"},{t:"Research / Academia",c:"purple"},{t:"Business / Management",c:"purple"},{t:"Not decided yet",c:"muted"}]}
+];
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+}
+function nextQuestion(i){
+  if(i>=convoFlow.length){
+    document.getElementById('show-matches-wrap').style.display='block';
+    addAiMsg("Your profile is complete! I've found your personalized university shortlist based on everything you've shared.");
+    updateProgress(5,5);return;
+  }
+  var f=convoFlow[i];
+  addAiMsg(f.q);
+  addChips(f.chips,i+1);
+  updateProgress(i+2,5);
+  chatStep=i+1;
+}
+function addAiMsg(txt){
+  var msgs=document.getElementById('chat-msgs');
+  var row=document.createElement('div');row.className='msg-row';
+  row.innerHTML='<div class="ai-avatar" style="width:26px;height:26px;font-size:10px;flex-shrink:0">L</div><div class="msg-bubble ai">'+txt+'</div>';
+  msgs.appendChild(row);msgs.scrollTop=msgs.scrollHeight;
+}
+function addUserMsg(txt){
+  var msgs=document.getElementById('chat-msgs');
+  var row=document.createElement('div');row.className='msg-row user';
+  row.innerHTML='<div class="msg-bubble user">'+txt+'</div>';
+  msgs.appendChild(row);msgs.scrollTop=msgs.scrollHeight;
+}
+function addChips(chips,idx){
+  var msgs=document.getElementById('chat-msgs');
+  var row=document.createElement('div');row.className='chips-row';row.id='cr-'+idx;
+  chips.forEach(function(c){
+    var d=document.createElement('div');d.className='chip '+c.c;d.textContent=c.t;
+    d.onclick=function(){handleChipClick(this,c.t,'cr-'+idx)};
+    row.appendChild(d);
+  });
+  msgs.appendChild(row);msgs.scrollTop=msgs.scrollHeight;
+}
+function handleChipClick(el,txt,rowId){
+  el.classList.add('selected');
+  setTimeout(function(){
+    addUserMsg(txt);
+    var cr=document.getElementById(rowId);if(cr)cr.remove();
+    setTimeout(function(){nextQuestion(chatStep)},500);
+  },200);
+}
+function selectChipInit(el){
+  el.classList.add('selected');
+  setTimeout(function(){
+    addUserMsg(el.textContent);
+    el.closest('.chips-row').remove();
+    setTimeout(function(){nextQuestion(0)},500);
+  },200);
+}
+function updateProgress(active,total){
+  var pct=Math.round((active/total)*100);
+  document.getElementById('prog-bar').style.width=pct+'%';
+  ['step1','step2','step3','step4','step5'].forEach(function(id,i){
+    var el=document.getElementById(id);var dot=el.querySelector('.step-dot');
+    el.className='step-item';dot.className='step-dot';
+    if(i+1<active){el.classList.add('done');dot.classList.add('done');dot.innerHTML='<i class="ti ti-check" style="font-size:9px"></i>';}
+    else if(i+1===active){el.classList.add('active');dot.classList.add('active');dot.textContent=i+1;}
+    else{el.classList.add('upcoming');dot.classList.add('upcoming');dot.textContent=i+1;}
+  });
+}
+function sendMsg(){
+  var inp=document.getElementById('chat-input');var txt=inp.value.trim();
+  if(!txt)return;addUserMsg(txt);inp.value='';
+  setTimeout(function(){nextQuestion(chatStep)},500);
+}
+function handleInput(e){if(e.key==='Enter')sendMsg();}
+function showModal(){goTo('s4');}
+function pickSlot(el){
+  document.querySelectorAll('.slot-item').forEach(function(s){s.style.background='';s.style.borderColor='';s.style.color='';});
+  el.style.background='#EAF3DE';el.style.borderColor='#97C459';el.style.color='#27500A';
+}
+function confirmBook(){
+  document.querySelector('.modal-box').innerHTML='<div class="modal-icon" style="background:#EAF3DE"><i class="ti ti-check" aria-hidden="true" style="color:#27500A;font-size:20px"></i></div><h3>You\'re all set!</h3><p style="margin-bottom:20px">Your counseling call is confirmed. You\'ll receive a calendar invite and preparation tips by email.</p><button class="btn-apply" style="border-radius:999px;padding:11px;width:100%" onclick="goTo(\'s3\')">Back to my shortlist</button>';
+}
+</script>
